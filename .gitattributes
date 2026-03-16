@@ -1,0 +1,2 @@
+# Git LFS: 504_merged.csv exceeds GitHub 100MB limit
+data/504_merged.csv filter=lfs diff=lfs merge=lfs -text

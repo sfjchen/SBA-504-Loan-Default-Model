@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.eggs/
+
+# Data (504_merged.csv: add via Git LFS after install; encoded excluded)
+data/504_merged.csv
+data/504_merged_encoded.csv
+data/*.xlsx
+
+# Output
+output/
+*.npy
+*.pkl
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
