@@ -7,8 +7,7 @@ venv/
 *.egg-info/
 .eggs/
 
-# Data (504_merged.csv 119MB: add via Git LFS; encoded excluded)
-data/504_merged.csv
+# Data (504_merged.csv via LFS; encoded excluded)
 data/504_merged_encoded.csv
 data/*.xlsx
 
