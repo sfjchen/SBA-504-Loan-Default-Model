@@ -44,7 +44,7 @@ def _fit_cox_default_and_prepay_parallel(df_trainval_long, feat_cols_tv, pen_bes
     results = Parallel(n_jobs=2)([delayed(_fit_default)(), delayed(_fit_prepay)()])
     return results[0], results[1]
 from .evaluate import evaluate_all, compute_ece
-from ..config import ROOT, PHASE_C_OUT
+from ..config import ROOT, OUTPUT_DIR, PHASE_C_OUT
 
 BASE = ROOT
 OUT_DIR = PHASE_C_OUT
@@ -56,14 +56,19 @@ def run_pipeline(
     robustness: bool = True,
     use_cox_tv: bool = True,
     use_discrete_long: bool = False,
+    use_approval_only: bool = False,
     max_loans: int = None,
     use_interactions: bool = False,
     use_fast: bool = True,
 ) -> Dict:
-    """Full Phase C pipeline. Cox uses loan-year long format; Logistic/RF/XGB use approval-time covariates only."""
+    """Full Phase C pipeline. Cox uses long format with TV; Logistic/RF/XGB use approval-time covariates only (default)."""
+    if use_approval_only:
+        use_cox_tv = False
+        use_discrete_long = False
     out_dir = out_dir or (
-        BASE / "phase_c_output_interactions" if use_interactions
-        else BASE / "phase_c_output_discrete_long" if use_discrete_long
+        OUTPUT_DIR / "phase_c_output_interactions" if use_interactions
+        else OUTPUT_DIR / "phase_c_output_approval_only" if use_approval_only
+        else OUTPUT_DIR / "phase_c_output_discrete_long" if use_discrete_long
         else OUT_DIR
     )
     out_dir.mkdir(parents=True, exist_ok=True)
