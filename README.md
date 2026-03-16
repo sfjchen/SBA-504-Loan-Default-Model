@@ -4,7 +4,7 @@ Code for MS&E 246 project: Cox PH default timing, Tobit LGD, Monte Carlo VaR/ES,
 
 ## Layout
 
-- `data/` — Input: `504_merged.csv` (run `python -c "from src.preprocess import main; main()"` from xlsx, or add via Git LFS). Output: `504_merged_encoded.csv`
+- `data/` — Input: `504_merged.csv` (place in `data/`; from xlsx run `python -c "from src.preprocess import main; main()"`). Output: `504_merged_encoded.csv`
 - `src/` — Pipeline: `encode`, `eda`, `phase_c` (Cox=long, Logistic/RF/XGB=approval-only), `phase_d` (LGD), `phase_e` (VaR/ES), `phase_f` (tranche)
 - `output/` — Tables, figures
 
